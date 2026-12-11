@@ -29,6 +29,10 @@ int st_sh_color(int prev_state, int *state, const char *text, int length);
 
 int st_rs_color(int prev_state, int *state, const char *text, int length);
 
+// Python
+
+int st_py_color(int prev_state, int *state, const char *text, int length);
+
 // Default
 
 static int st_depth(const char *line, int length);
@@ -104,6 +108,15 @@ syntax_t st_init(const char *filename) {
         .f_depth = st_depth,
         .f_pair = st_c_pair,
         .f_color = st_sh_color,
+      };
+    }
+    
+    if (!strcasecmp(filename, ".py")) {
+      return (syntax_t) {
+        .lang = "Python",
+        .f_depth = st_depth,
+        .f_pair = st_c_pair,
+        .f_color = st_py_color,
       };
     }
   }

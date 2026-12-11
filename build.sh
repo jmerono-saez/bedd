@@ -1,13 +1,13 @@
-#!/usr/bin/bash
+#!/usr/bin/sh
 
 CFLAGS="-std=gnu2x -Os -s"
 # CFLAGS="-Og -g -fsanitize=undefined,address"
 
 for FILE in $(find . -name "*.c" -not -wholename "*/style/*" -not -wholename "*/bare_x86/*"); do
-  if [ $FILE -nt ${FILE}.o ]; then
+  # if test ! \( -e ${FILE}.o \) -o $(stat -c "%Y" $FILE) -gt $(stat -c "$Y" ${FILE}.o); then
     echo $FILE
     gcc -c $FILE -o ${FILE}.o -Iinclude -Wall -Wextra $CFLAGS
-  fi
+  # fi
 done
 
 gcc $(find . -name "*.o") $CFLAGS -o ./bedd
